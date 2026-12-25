@@ -1,0 +1,720 @@
+{
+  "info": {
+    "name": "SoSoValue | US Stocks, ETF Holdings and Bitcoin ETF Flows",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Compare AAPL and NVDA quotes, inspect SPY holdings, or match IBIT flows to the US spot Bitcoin ETF market. Six read-only GET requests cover market data and fund flows.\n\n## Explore without a key\n\nOpen a request and select its saved example. Each example contains fictional values and a subset of response fields. Start with **IBIT daily net flows and settlement**. A pending amount can be `null`, while a published value of `0` means the fund reported zero net flow.\n\n## Send your first request\n\n1. Fork or import this collection into a private Postman workspace.\n2. [Create a SoSoValue API key](https://sosovalue.com/developer/console/keys?utm_source=postman&utm_medium=referral&utm_campaign=developer_postman&utm_content=collection_keys_en). Create and select a private environment with a local, unshared value for `SOSO_API_KEY`. The collection supplies the `x-soso-api-key` header.\n3. Send **US stock quotes and overnight prices**. Check the HTTP status, the API code and any warnings. Find each requested symbol in `data.quotes` by its full reference.\n\nSend one request at a time. Each live GET uses your account quota. Keep keys, environments and live responses out of public workspaces. Use the saved fictional examples when sharing a walkthrough.\n\n## Interpret the data\n\n- **Stocks** — Use exchange trading dates for daily bars. Review the timing of financial disclosures before backtesting.\n- **ETF holdings** — Check the observation date on each record. A small sample cannot establish the entire portfolio.\n- **Bitcoin ETFs** — Compare the two flow requests on a common trading date. The US total already includes IBIT.\n\nFor a 401 response, check your local key. For 403, review account access. For 429, check your remaining quota and request rate.\n\n[API guide](https://sosovalue.com/developer/docs/guide) · [Python examples](https://github.com/sosovalue-open/sosovalue-api-examples/tree/main/stocks-and-etfs) · [Plan limits](https://sosovalue.com/developer/pricing) · [Attribution](https://sosovalue.com/developer/legal/attribution) · [API terms](https://sosovalue.com/developer/legal/terms)"
+  },
+  "item": [
+    {
+      "name": "US stock quotes and overnight prices",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-soso-api-key",
+            "value": "{{SOSO_API_KEY}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://openapi.sosovalue.com/openapi/v3/quotes?refs=AAPL.US,NVDA.US",
+          "protocol": "https",
+          "host": [
+            "openapi",
+            "sosovalue",
+            "com"
+          ],
+          "path": [
+            "openapi",
+            "v3",
+            "quotes"
+          ],
+          "query": [
+            {
+              "key": "refs",
+              "value": "AAPL.US,NVDA.US"
+            }
+          ]
+        },
+        "description": "Match quotes by exact input key. Check warnings for partial coverage. A missing quote is allowed. [API reference](https://sosovalue.com/developer/docs/reference/v3-batch-quotes).\n\nThe example shows a separate overnight value for AAPL. Keep its timestamp with that value. The live response may omit a requested symbol, so inspect coverage warnings.\n\nThe saved example is fictional and includes only selected fields."
+      },
+      "response": [
+        {
+          "name": "Fictional example | Quotes and an overnight observation",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-soso-api-key",
+                "value": "{{SOSO_API_KEY}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://openapi.sosovalue.com/openapi/v3/quotes?refs=AAPL.US,NVDA.US",
+              "protocol": "https",
+              "host": [
+                "openapi",
+                "sosovalue",
+                "com"
+              ],
+              "path": [
+                "openapi",
+                "v3",
+                "quotes"
+              ],
+              "query": [
+                {
+                  "key": "refs",
+                  "value": "AAPL.US,NVDA.US"
+                }
+              ]
+            },
+            "description": "Match quotes by exact input key. Check warnings for partial coverage. A missing quote is allowed. [API reference](https://sosovalue.com/developer/docs/reference/v3-batch-quotes).\n\nThe example shows a separate overnight value for AAPL. Keep its timestamp with that value. The live response may omit a requested symbol, so inspect coverage warnings.\n\nThe saved example is fictional and includes only selected fields."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 0,\n  \"data\": {\n    \"quotes\": {\n      \"AAPL.US\": {\n        \"last\": \"100.00\",\n        \"currency\": \"USD\",\n        \"overnight_price\": \"101.00\",\n        \"overnight_trade_date\": \"2025-05-07\",\n        \"overnight_price_at\": \"2025-05-07T00:05:00Z\"\n      },\n      \"NVDA.US\": {\n        \"last\": \"98.50\",\n        \"currency\": \"USD\"\n      }\n    }\n  }\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Successful API response with expected data shape\", () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(String(body.code)).to.eql(\"0\");",
+              "  const data = body.data;",
+              "  pm.expect(data.quotes).to.be.an(\"object\");",
+              "  const refs = pm.variables.replaceIn(pm.request.url.query.get(\"refs\") || \"\").split(\",\").map(s => s.trim()).filter(Boolean);",
+              "  const missing = refs.filter(ref => !data.quotes[ref]);",
+              "  if (missing.length) {",
+              "    console.warn(\"No quote returned for \" + missing.join(\", \"));",
+              "    pm.expect(body.warnings).to.exist;",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "AAPL split-adjusted daily candles",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-soso-api-key",
+            "value": "{{SOSO_API_KEY}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://openapi.sosovalue.com/openapi/v3/instruments/AAPL.US/candles?interval=1d&adjust=back&adjust_scope=split&limit=5",
+          "protocol": "https",
+          "host": [
+            "openapi",
+            "sosovalue",
+            "com"
+          ],
+          "path": [
+            "openapi",
+            "v3",
+            "instruments",
+            "AAPL.US",
+            "candles"
+          ],
+          "query": [
+            {
+              "key": "interval",
+              "value": "1d"
+            },
+            {
+              "key": "adjust",
+              "value": "back"
+            },
+            {
+              "key": "adjust_scope",
+              "value": "split"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "description": "Sort by trade_date. Split-only adjustment leaves cash dividend gaps. [API reference](https://sosovalue.com/developer/docs/reference/v3-candles).\n\nUse `trade_date` as the exchange's session label. Skip bars flagged as provisional for finalized daily research. Back adjustment with the split scope preserves cash dividend gaps.\n\nThe saved example is fictional and includes only selected fields."
+      },
+      "response": [
+        {
+          "name": "Fictional example | Two daily closes in reverse date order",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-soso-api-key",
+                "value": "{{SOSO_API_KEY}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://openapi.sosovalue.com/openapi/v3/instruments/AAPL.US/candles?interval=1d&adjust=back&adjust_scope=split&limit=5",
+              "protocol": "https",
+              "host": [
+                "openapi",
+                "sosovalue",
+                "com"
+              ],
+              "path": [
+                "openapi",
+                "v3",
+                "instruments",
+                "AAPL.US",
+                "candles"
+              ],
+              "query": [
+                {
+                  "key": "interval",
+                  "value": "1d"
+                },
+                {
+                  "key": "adjust",
+                  "value": "back"
+                },
+                {
+                  "key": "adjust_scope",
+                  "value": "split"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Sort by trade_date. Split-only adjustment leaves cash dividend gaps. [API reference](https://sosovalue.com/developer/docs/reference/v3-candles).\n\nUse `trade_date` as the exchange's session label. Skip bars flagged as provisional for finalized daily research. Back adjustment with the split scope preserves cash dividend gaps.\n\nThe saved example is fictional and includes only selected fields."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 0,\n  \"data\": {\n    \"candles\": [\n      {\n        \"trade_date\": \"2025-05-06\",\n        \"close\": \"100.00\"\n      },\n      {\n        \"trade_date\": \"2025-05-05\",\n        \"close\": \"98.50\"\n      }\n    ]\n  }\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Successful API response with expected data shape\", () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(String(body.code)).to.eql(\"0\");",
+              "  const data = body.data;",
+              "  const rows = data.candles;",
+              "  pm.expect(rows).to.be.an(\"array\");",
+              "  if (!rows.length) console.warn(\"Empty result. Check the selected dates and account coverage.\");",
+              "  rows.forEach(row => {",
+              "    pm.expect(row).to.be.an(\"object\");",
+              "    pm.expect(row).to.have.property(\"trade_date\");",
+              "    pm.expect(row).to.have.property(\"close\");",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "AAPL quarterly income statements with optional disclosure cutoff",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-soso-api-key",
+            "value": "{{SOSO_API_KEY}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://openapi.sosovalue.com/openapi/v3/parties/AAPL.US/financials?statement=income&period=quarterly",
+          "protocol": "https",
+          "host": [
+            "openapi",
+            "sosovalue",
+            "com"
+          ],
+          "path": [
+            "openapi",
+            "v3",
+            "parties",
+            "AAPL.US",
+            "financials"
+          ],
+          "query": [
+            {
+              "key": "statement",
+              "value": "income"
+            },
+            {
+              "key": "period",
+              "value": "quarterly"
+            },
+            {
+              "key": "known_as_of",
+              "value": "",
+              "disabled": true,
+              "description": "Optional. Enter a covered date in YYYY-MM-DD format before enabling this parameter."
+            }
+          ]
+        },
+        "description": "By default this retrieves quarterly reports without a disclosure cutoff. To filter by first disclosure, set known_as_of to a date covered by your plan and enable it in Params. Restatements can still appear. [API reference](https://sosovalue.com/developer/docs/reference/v3-financials).\n\nIn the example, the March quarter first became available on May 1. A cut-off of April 30 would exclude it. [Explore the disclosure notebook](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/us-stock-financials-lookahead.ipynb).\n\nThe saved example is fictional and includes only selected fields."
+      },
+      "response": [
+        {
+          "name": "Fictional example | Quarter end and first disclosure",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-soso-api-key",
+                "value": "{{SOSO_API_KEY}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://openapi.sosovalue.com/openapi/v3/parties/AAPL.US/financials?statement=income&period=quarterly",
+              "protocol": "https",
+              "host": [
+                "openapi",
+                "sosovalue",
+                "com"
+              ],
+              "path": [
+                "openapi",
+                "v3",
+                "parties",
+                "AAPL.US",
+                "financials"
+              ],
+              "query": [
+                {
+                  "key": "statement",
+                  "value": "income"
+                },
+                {
+                  "key": "period",
+                  "value": "quarterly"
+                },
+                {
+                  "key": "known_as_of",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Optional. Enter a covered date in YYYY-MM-DD format before enabling this parameter."
+                }
+              ]
+            },
+            "description": "By default this retrieves quarterly reports without a disclosure cutoff. To filter by first disclosure, set known_as_of to a date covered by your plan and enable it in Params. Restatements can still appear. [API reference](https://sosovalue.com/developer/docs/reference/v3-financials).\n\nIn the example, the March quarter first became available on May 1. A cut-off of April 30 would exclude it. [Explore the disclosure notebook](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/us-stock-financials-lookahead.ipynb).\n\nThe saved example is fictional and includes only selected fields."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 0,\n  \"data\": {\n    \"statements\": [\n      {\n        \"fiscal_date\": \"2025-03-31\",\n        \"known_at\": \"2025-05-01\",\n        \"reported_at\": \"2025-05-01\",\n        \"currency\": \"USD\",\n        \"line_items\": {\n          \"revenue\": 1200\n        }\n      },\n      {\n        \"fiscal_date\": \"2024-12-31\",\n        \"known_at\": \"2025-02-03\",\n        \"reported_at\": \"2025-02-03\",\n        \"currency\": \"USD\",\n        \"line_items\": {\n          \"revenue\": 1000\n        }\n      }\n    ]\n  }\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Successful API response with expected data shape\", () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(String(body.code)).to.eql(\"0\");",
+              "  const data = body.data;",
+              "  const rows = data.statements;",
+              "  pm.expect(rows).to.be.an(\"array\");",
+              "  if (!rows.length) console.warn(\"Empty result. Check the selected dates and account coverage.\");",
+              "  rows.forEach(row => {",
+              "    pm.expect(row).to.be.an(\"object\");",
+              "    pm.expect(row).to.have.property(\"fiscal_date\");",
+              "    pm.expect(row).to.have.property(\"known_at\");",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "SPY holdings with observation dates",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-soso-api-key",
+            "value": "{{SOSO_API_KEY}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://openapi.sosovalue.com/openapi/v3/instruments/SPY.US/holdings?limit=5",
+          "protocol": "https",
+          "host": [
+            "openapi",
+            "sosovalue",
+            "com"
+          ],
+          "path": [
+            "openapi",
+            "v3",
+            "instruments",
+            "SPY.US",
+            "holdings"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "description": "Inspect as_of and weight when present. This five-row sample is not a historical index reconstruction. [API reference](https://sosovalue.com/developer/docs/reference/v3-holdings).\n\nPreserve a missing weight as an unknown value. The observation date belongs to the holding. The request returns at most five rows.\n\nThe saved example is fictional and includes only selected fields."
+      },
+      "response": [
+        {
+          "name": "Fictional example | An unavailable holding weight",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-soso-api-key",
+                "value": "{{SOSO_API_KEY}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://openapi.sosovalue.com/openapi/v3/instruments/SPY.US/holdings?limit=5",
+              "protocol": "https",
+              "host": [
+                "openapi",
+                "sosovalue",
+                "com"
+              ],
+              "path": [
+                "openapi",
+                "v3",
+                "instruments",
+                "SPY.US",
+                "holdings"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Inspect as_of and weight when present. This five-row sample is not a historical index reconstruction. [API reference](https://sosovalue.com/developer/docs/reference/v3-holdings).\n\nPreserve a missing weight as an unknown value. The observation date belongs to the holding. The request returns at most five rows.\n\nThe saved example is fictional and includes only selected fields."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 0,\n  \"data\": {\n    \"holdings\": [\n      {\n        \"held_symbol\": \"AAA\",\n        \"weight\": \"0.04\",\n        \"as_of\": \"2025-05-05\"\n      },\n      {\n        \"held_symbol\": \"BBB\",\n        \"weight\": null,\n        \"as_of\": \"2025-05-05\"\n      }\n    ]\n  }\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Successful API response with expected data shape\", () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(String(body.code)).to.eql(\"0\");",
+              "  const data = body.data;",
+              "  const rows = data.holdings;",
+              "  pm.expect(rows).to.be.an(\"array\");",
+              "  if (!rows.length) console.warn(\"Empty result. Check the selected dates and account coverage.\");",
+              "  rows.forEach(row => {",
+              "    pm.expect(row).to.be.an(\"object\");",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "US spot Bitcoin ETF daily net flows",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-soso-api-key",
+            "value": "{{SOSO_API_KEY}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://openapi.sosovalue.com/openapi/v1/etfs/summary-history?symbol=BTC&country_code=US&limit=5",
+          "protocol": "https",
+          "host": [
+            "openapi",
+            "sosovalue",
+            "com"
+          ],
+          "path": [
+            "openapi",
+            "v1",
+            "etfs",
+            "summary-history"
+          ],
+          "query": [
+            {
+              "key": "symbol",
+              "value": "BTC"
+            },
+            {
+              "key": "country_code",
+              "value": "US"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "description": "Market aggregate in USD. Preserve the trading date and sign. [API reference](https://sosovalue.com/developer/docs/reference/etf-summary-history).\n\nIn the example the market reports USD 120 on May 5. IBIT reports zero that day. The total includes the fund, so do not add IBIT to it.\n\nThe saved example is fictional and includes only selected fields."
+      },
+      "response": [
+        {
+          "name": "Fictional example | Daily market net outflow",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-soso-api-key",
+                "value": "{{SOSO_API_KEY}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://openapi.sosovalue.com/openapi/v1/etfs/summary-history?symbol=BTC&country_code=US&limit=5",
+              "protocol": "https",
+              "host": [
+                "openapi",
+                "sosovalue",
+                "com"
+              ],
+              "path": [
+                "openapi",
+                "v1",
+                "etfs",
+                "summary-history"
+              ],
+              "query": [
+                {
+                  "key": "symbol",
+                  "value": "BTC"
+                },
+                {
+                  "key": "country_code",
+                  "value": "US"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Market aggregate in USD. Preserve the trading date and sign. [API reference](https://sosovalue.com/developer/docs/reference/etf-summary-history).\n\nIn the example the market reports USD 120 on May 5. IBIT reports zero that day. The total includes the fund, so do not add IBIT to it.\n\nThe saved example is fictional and includes only selected fields."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 0,\n  \"data\": [\n    {\n      \"date\": \"2025-05-06\",\n      \"total_net_inflow\": -250\n    },\n    {\n      \"date\": \"2025-05-05\",\n      \"total_net_inflow\": 120\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Successful API response with expected data shape\", () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(String(body.code)).to.eql(\"0\");",
+              "  const data = body.data;",
+              "  const rows = data;",
+              "  pm.expect(rows).to.be.an(\"array\");",
+              "  if (!rows.length) console.warn(\"Empty result. Check the selected dates and account coverage.\");",
+              "  rows.forEach(row => {",
+              "    pm.expect(row).to.be.an(\"object\");",
+              "    pm.expect(row).to.have.property(\"date\");",
+              "    pm.expect(row).to.have.property(\"total_net_inflow\");",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "IBIT daily net flows and settlement",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-soso-api-key",
+            "value": "{{SOSO_API_KEY}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://openapi.sosovalue.com/openapi/v1/etfs/IBIT/history",
+          "protocol": "https",
+          "host": [
+            "openapi",
+            "sosovalue",
+            "com"
+          ],
+          "path": [
+            "openapi",
+            "v1",
+            "etfs",
+            "IBIT",
+            "history"
+          ]
+        },
+        "description": "A null net_inflow on the newest row can mean T+1 settlement is pending. Keep zero distinct. [API reference](https://sosovalue.com/developer/docs/reference/etf-history).\n\nThe May 6 amount is pending in this example. Use May 5 to compare published figures across both requests. [Run the Python comparison](https://github.com/sosovalue-open/.github/blob/main/guides/bitcoin-etf-flows.md).\n\nThe saved example is fictional and includes only selected fields."
+      },
+      "response": [
+        {
+          "name": "Fictional example | Pending flow and reported zero",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-soso-api-key",
+                "value": "{{SOSO_API_KEY}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://openapi.sosovalue.com/openapi/v1/etfs/IBIT/history",
+              "protocol": "https",
+              "host": [
+                "openapi",
+                "sosovalue",
+                "com"
+              ],
+              "path": [
+                "openapi",
+                "v1",
+                "etfs",
+                "IBIT",
+                "history"
+              ]
+            },
+            "description": "A null net_inflow on the newest row can mean T+1 settlement is pending. Keep zero distinct. [API reference](https://sosovalue.com/developer/docs/reference/etf-history).\n\nThe May 6 amount is pending in this example. Use May 5 to compare published figures across both requests. [Run the Python comparison](https://github.com/sosovalue-open/.github/blob/main/guides/bitcoin-etf-flows.md).\n\nThe saved example is fictional and includes only selected fields."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 0,\n  \"data\": [\n    {\n      \"date\": \"2025-05-06\",\n      \"net_inflow\": null\n    },\n    {\n      \"date\": \"2025-05-05\",\n      \"net_inflow\": 0\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Successful API response with expected data shape\", () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(String(body.code)).to.eql(\"0\");",
+              "  const data = body.data;",
+              "  const rows = data;",
+              "  pm.expect(rows).to.be.an(\"array\");",
+              "  if (!rows.length) console.warn(\"Empty result. Check the selected dates and account coverage.\");",
+              "  rows.forEach(row => {",
+              "    pm.expect(row).to.be.an(\"object\");",
+              "    pm.expect(row).to.have.property(\"date\");",
+              "    pm.expect(row).to.have.property(\"net_inflow\");",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    }
+  ]
+}

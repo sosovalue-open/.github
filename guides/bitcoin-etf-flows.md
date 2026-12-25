@@ -85,4 +85,4 @@ For live data, follow the [key setup instructions](https://github.com/sosovalue-
 
 如要换成自己的数据，请按[中文操作指南](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.zh-CN.md#使用个人密钥)配置密钥。检查两次请求的响应码、警告与日期范围，再将两个响应中的 `data` 数组按市场、基金的顺序传入 `compare`。没有共同日期时，保留缺失提示。
 
-[美股财报披露实验](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/us-stock-financials-lookahead.ipynb) · [返回中文开发者指南](../profile/README.zh-CN.md)
+[美股财报披露实验](https://github.com/sosovalue-open/.github/blob/main/notebooks/us-stock-financials-lookahead.ipynb) · [返回中文开发者指南](../profile/README.zh-CN.md)

@@ -8,7 +8,7 @@
 
 | 仓库 | 从这里开始 |
 | --- | --- |
-| [**SoSoValue API 示例库**](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/README.zh-CN.md) | [Python 快速上手](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.zh-CN.md) · [Postman 请求集合](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/SoSoValue.postman_collection.json) · [用 MCP 生成市场简报](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/MCP-REPORT.zh-CN.md) |
+| [**SoSoValue API 示例库**](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/README.zh-CN.md) | [Python 快速上手](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.zh-CN.md) · [Postman 请求集合](https://github.com/sosovalue-open/.github/blob/main/postman/README.md) · [用 MCP 生成市场简报](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/MCP-REPORT.zh-CN.md) |
 | [**SoSoValue 开发者技能库**](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/README.zh-CN.md) | [离线审查 API 接入](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/skills/sosovalue-api/SKILL.md) · [检查 K 线数据质量](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/skills/market-data-quality/SKILL.md) |
 
 ## 不用密钥，先跑一次
@@ -24,7 +24,7 @@ python3 stocks-and-etfs/market.py ibit
 
 自选股列表会保留报价缺失的 `NVDA.US`。IBIT 示例中，`pending` 表示仍待结算，`0 USD` 表示已公布的净流入为零。
 
-**想直接在浏览器里试？** [在 Colab 打开财报实验](https://colab.research.google.com/github/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/us-stock-financials-lookahead.ipynb)，或[在 GitHub 阅读运行结果](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/us-stock-financials-lookahead.ipynb)。同一份季报，分别按季度末和首次披露日筛选，会怎样影响回测结果？
+**想直接在浏览器里试？** [在 Colab 打开财报实验](https://colab.research.google.com/github/sosovalue-open/.github/blob/main/notebooks/us-stock-financials-lookahead.ipynb)，或[在 GitHub 阅读英文运行结果](https://github.com/sosovalue-open/.github/blob/main/notebooks/us-stock-financials-lookahead.ipynb)。同一份季报，分别按季度末和首次披露日筛选，会怎样影响回测结果？
 
 ## 按问题查找数据
 

@@ -8,8 +8,8 @@ Explore US stock prices, ETF holdings, Bitcoin ETF flows and crypto markets with
 
 | Repository | Start here |
 | --- | --- |
-| [**SoSoValue API Examples**](https://github.com/sosovalue-open/sosovalue-api-examples) | [Python quick start](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md) · [Postman collection](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/SoSoValue.postman_collection.json) · [MCP market report](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/MCP-REPORT.md) |
-| [**SoSoValue Developer Skills**](https://github.com/sosovalue-open/sosovalue-developer-skills) | [Review an API integration offline](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/skills/sosovalue-api/SKILL.md) · [Check candle data quality](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/skills/market-data-quality/SKILL.md) |
+| [**SoSoValue API Examples**](https://github.com/sosovalue-open/sosovalue-api-examples) | [Python quick start](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md) · [Postman collection](https://github.com/sosovalue-open/.github/blob/main/postman/README.md) · [MCP market report](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/MCP-REPORT.md) |
+| [**SoSoValue Developer Skills**](https://github.com/sosovalue-open/sosovalue-developer-skills) | [English setup and examples](https://github.com/sosovalue-open/.github/blob/main/guides/market-data-skills.md) · [Check IBIT settlement](https://github.com/sosovalue-open/.github/blob/main/guides/market-data-skills.md#does-a-missing-ibit-flow-mean-zero) · [Review minute bars](https://github.com/sosovalue-open/.github/blob/main/guides/market-data-skills.md#are-these-minute-bars-ready-for-a-backtest) |
 
 ## Try it without an API key
 
@@ -24,7 +24,7 @@ python3 stocks-and-etfs/market.py ibit
 
 The watchlist keeps `NVDA.US` visible when its quote is missing. The IBIT example distinguishes a pending report from a reported flow of zero dollars.
 
-**Prefer a notebook?** [Open the financial statements example in Colab](https://colab.research.google.com/github/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/us-stock-financials-lookahead.ipynb) or [read the results on GitHub](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/us-stock-financials-lookahead.ipynb). See how using a quarter's end date before the company reports can change a backtest.
+**Prefer a notebook?** [Open the financial statements example in Colab](https://colab.research.google.com/github/sosovalue-open/.github/blob/main/notebooks/us-stock-financials-lookahead.ipynb) or [read the results on GitHub](https://github.com/sosovalue-open/.github/blob/main/notebooks/us-stock-financials-lookahead.ipynb). See how using a quarter's end date before the company reports can change a backtest.
 
 ## Find the right data
 
