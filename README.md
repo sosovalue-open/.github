@@ -13,9 +13,10 @@ Add the hosted [SoSoValue MCP server](mcp/README.md) to an OAuth-capable client.
 | Question | Try it |
 | --- | --- |
 | How do I handle a missing quote in a watchlist? | [Run the Python examples offline](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md) or [import the Postman collection](https://github.com/sosovalue-open/.github/blob/main/postman/README.md) for live requests. |
-| Which quarterly results could a stock backtest have used? | [Read the notebook](https://github.com/sosovalue-open/.github/blob/main/notebooks/us-stock-financials-lookahead.ipynb) or [run it in Colab](https://colab.research.google.com/github/sosovalue-open/.github/blob/main/notebooks/us-stock-financials-lookahead.ipynb). Compare period ends, disclosure dates and revisions. |
+| Which quarterly results could a stock backtest have used? | [Test a US earnings screen](guides/us-stock-earnings-backtest.md) or [run the notebook in Colab](https://colab.research.google.com/github/sosovalue-open/.github/blob/main/notebooks/us-stock-financials-lookahead.ipynb). Compare period ends, disclosure dates and revisions. |
 | Do Backtesting.py and Backtrader load the same OHLCV data? | [Check both engines](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md#how-can-i-load-the-same-daily-prices-into-backtestingpy-and-backtrader) on the same finalized daily bars. |
 | How do I compare IBIT with US Bitcoin ETF flows? | [Join market and fund data by trading date](guides/bitcoin-etf-flows.md) and preserve a reported zero. |
+| Which market had the larger inflow relative to its size? | [Compare US and Hong Kong spot Bitcoin ETFs](guides/us-hk-bitcoin-etf-flows.md) using each market's own trading calendar. |
 
 [Check IBIT settlement and minute bars with Agent Skills](guides/market-data-skills.md) · [Explore six examples on the Postman API Network](https://www.postman.com/sosovalue-open-919024/sosovalue-market-data-api/overview)
 

@@ -25,7 +25,7 @@ python3 stocks-and-etfs/market.py ibit
 
 The watchlist keeps `NVDA.US` visible when its quote is missing. The IBIT example distinguishes a pending report from a reported flow of zero dollars.
 
-**Prefer a notebook?** [Open the financial statements example in Colab](https://colab.research.google.com/github/sosovalue-open/.github/blob/main/notebooks/us-stock-financials-lookahead.ipynb) or [read the results on GitHub](https://github.com/sosovalue-open/.github/blob/main/notebooks/us-stock-financials-lookahead.ipynb). See how using a quarter's end date before the company reports can change a backtest.
+**Could a backtest have seen those earnings?** [Try the Python example](https://github.com/sosovalue-open/.github/blob/main/guides/us-stock-earnings-backtest.md), [preview the results in nbviewer](https://nbviewer.org/github/sosovalue-open/.github/blob/main/notebooks/us-stock-financials-lookahead.ipynb) or [run the notebook in Colab](https://colab.research.google.com/github/sosovalue-open/.github/blob/main/notebooks/us-stock-financials-lookahead.ipynb). See why the same four market opens can produce four matches, one match or none.
 
 ## Find the right data
 
@@ -35,6 +35,7 @@ The watchlist keeps `NVDA.US` visible when its quote is missing. The IBIT exampl
 | How do I prepare daily bars for a backtest? | [Backtesting.py and Backtrader inputs](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md#how-can-i-load-the-same-daily-prices-into-backtestingpy-and-backtrader) · [Quarterly disclosure dates](https://sosovalue.com/developer/docs/reference/v3-financials) |
 | Which stocks does SPY hold? | [ETF holdings, weights and observation dates](https://sosovalue.com/developer/docs/reference/v3-holdings) |
 | How do IBIT flows compare with the US market? | [Match fund and market flows by trading day](https://github.com/sosovalue-open/.github/blob/main/guides/bitcoin-etf-flows.md) · [Market totals](https://sosovalue.com/developer/docs/reference/etf-summary-history) · [Fund history](https://sosovalue.com/developer/docs/reference/etf-history) |
+| How do I compare US and Hong Kong Bitcoin ETF flows? | [Account for holidays and differences in fund assets](https://github.com/sosovalue-open/.github/blob/main/guides/us-hk-bitcoin-etf-flows.md) with a short Python example. |
 | How can I follow BTC, ETH and news? | [Run the local dashboard](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/README.md) with `python3 market-monitor/app.py --demo`, then [open it locally](http://127.0.0.1:8080/). |
 
 [Compare API paths and response fields](https://github.com/sosovalue-open/.github/blob/main/README.md) · [Make your first live request](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md#try-one-live-request)
