@@ -1,35 +1,41 @@
 # SoSoValue for developers
 
-**English** · [简体中文](https://github.com/sosovalue-open/.github/blob/main/profile/README.zh-CN.md)
+**English** · [简体中文](https://github.com/sosovalue-open/.github/blob/main/profile/README.zh-CN.md) · [API docs](https://sosovalue.com/developer/docs) · [Get an API key](https://sosovalue.com/developer/console/keys?utm_source=github&utm_medium=referral&utm_campaign=developer_github&utm_content=org_keys_en) · [Plan limits](https://sosovalue.com/developer/pricing)
 
-Use the SoSoValue API to look up US stocks, check ETF holdings and follow crypto markets. Start with a [Python example](https://github.com/sosovalue-open/sosovalue-api-examples) or connect an AI client through [MCP](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/MCP-REPORT.md).
+Explore US stock prices, ETF holdings, Bitcoin ETF flows and crypto markets with the SoSoValue API.
 
-[API documentation](https://sosovalue.com/developer/docs) · [Get an API key](https://sosovalue.com/developer/console/keys?utm_source=github&utm_medium=referral&utm_campaign=developer_github&utm_content=org_keys_en) · [Plan limits](https://sosovalue.com/developer/pricing)
+## Official projects
 
-## Choose a question
-
-| What do you want to build? | Where to start |
+| Repository | Start here |
 | --- | --- |
-| Compare AAPL and NVDA quotes in a watchlist | [Batch stock quotes](https://sosovalue.com/developer/docs/reference/v3-batch-quotes) · [Adjusted daily prices](https://sosovalue.com/developer/docs/reference/v3-candles) |
-| Check which earnings reports were available on a given date | [Quarterly financial statements](https://sosovalue.com/developer/docs/reference/v3-financials) |
-| Look up SPY holdings, weights and the observation date | [ETF holdings](https://sosovalue.com/developer/docs/reference/v3-holdings) |
-| Compare US spot Bitcoin ETF flows with IBIT | [Market totals](https://sosovalue.com/developer/docs/reference/etf-summary-history) · [Individual fund history](https://sosovalue.com/developer/docs/reference/etf-history) |
-| Track BTC and ETH prices alongside market news | [Run the local dashboard](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/README.md) |
-
-[Compare request paths and response fields](https://github.com/sosovalue-open/.github/blob/main/README.md)
+| [**SoSoValue API Examples**](https://github.com/sosovalue-open/sosovalue-api-examples) | [Python quick start](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md) · [Postman collection](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/SoSoValue.postman_collection.json) · [MCP market report](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/MCP-REPORT.md) |
+| [**SoSoValue Developer Skills**](https://github.com/sosovalue-open/sosovalue-developer-skills) | [Review an API integration offline](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/skills/sosovalue-api/SKILL.md) · [Check candle data quality](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/skills/market-data-quality/SKILL.md) |
 
 ## Try it without an API key
 
-Run the market monitor with Python 3.11 or newer. The demo uses fictional data and needs no additional packages.
+Compare two US stocks and inspect IBIT flows with Python 3.11 or newer. The examples use fictional data and the standard library.
 
 ```sh
 git clone https://github.com/sosovalue-open/sosovalue-api-examples.git
 cd sosovalue-api-examples
-python3 market-monitor/app.py --demo
+python3 stocks-and-etfs/market.py quotes
+python3 stocks-and-etfs/market.py ibit
 ```
 
-Open [the dashboard](http://127.0.0.1:8080/) on your machine. The last ETF flow is missing, so the dashboard shows a dash for the total. A missing report and a reported zero have different meanings.
+The watchlist keeps `NVDA.US` visible when its quote is missing. The IBIT example distinguishes a pending report from a reported flow of zero dollars.
 
-## Review an integration
+**Prefer a notebook?** [Open the financial statements example in Colab](https://colab.research.google.com/github/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/us-stock-financials-lookahead.ipynb) or [read the results on GitHub](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/us-stock-financials-lookahead.ipynb). See how using a quarter's end date before the company reports can change a backtest.
 
-[SoSoValue Developer Skills](https://github.com/sosovalue-open/sosovalue-developer-skills) includes an [offline API review](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/skills/sosovalue-api/SKILL.md) and a [market data quality check](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/skills/market-data-quality/SKILL.md). Use fictional or redacted samples. Keep keys out of prompts, notebooks and issues.
+## Find the right data
+
+| Question | Example and reference |
+| --- | --- |
+| How do I compare AAPL and NVDA? | [Batch quotes](https://sosovalue.com/developer/docs/reference/v3-batch-quotes) · [Split-adjusted daily prices](https://sosovalue.com/developer/docs/reference/v3-candles) |
+| How do I prepare daily bars for a backtest? | [Backtesting.py and Backtrader inputs](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md#how-can-i-load-the-same-daily-prices-into-backtestingpy-and-backtrader) · [Quarterly disclosure dates](https://sosovalue.com/developer/docs/reference/v3-financials) |
+| Which stocks does SPY hold? | [ETF holdings, weights and observation dates](https://sosovalue.com/developer/docs/reference/v3-holdings) |
+| How do IBIT flows compare with the US market? | [Match fund and market flows by trading day](https://github.com/sosovalue-open/.github/blob/main/guides/bitcoin-etf-flows.md) · [Market totals](https://sosovalue.com/developer/docs/reference/etf-summary-history) · [Fund history](https://sosovalue.com/developer/docs/reference/etf-history) |
+| How can I follow BTC, ETH and news? | [Run the local dashboard](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/README.md) with `python3 market-monitor/app.py --demo`, then [open it locally](http://127.0.0.1:8080/). |
+
+[Compare API paths and response fields](https://github.com/sosovalue-open/.github/blob/main/README.md) · [Make your first live request](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md#try-one-live-request)
+
+Keep API keys out of prompts, notebooks and issues. Use fictional or redacted responses for reviews.

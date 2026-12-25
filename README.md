@@ -2,7 +2,16 @@
 
 [Developer home](https://github.com/sosovalue-open) · [Python and MCP examples](https://github.com/sosovalue-open/sosovalue-api-examples) · [简体中文速查](#简体中文速查)
 
-Compare request paths for US stocks, ETF holdings, Bitcoin ETF flows and crypto prices. All examples use GET and the base URL `https://openapi.sosovalue.com/openapi`. Send your private key in the `x-soso-api-key` header. See [authentication and quotas](https://sosovalue.com/developer/docs/guide).
+Compare request paths for US stocks, ETF holdings, Bitcoin ETF flows and crypto prices. All examples use GET and the base URL `https://openapi.sosovalue.com/openapi`. Send your API key in the `x-soso-api-key` header. See [authentication and quotas](https://sosovalue.com/developer/docs/guide).
+
+## Run an example
+
+| Question | Try it |
+| --- | --- |
+| How do I handle a missing quote in a watchlist? | [Run the Python examples offline](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md) or [import the Postman collection](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/SoSoValue.postman_collection.json) for live requests. |
+| Which quarterly results could a stock backtest have used? | [Read the notebook](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/us-stock-financials-lookahead.ipynb) or [run it in Colab](https://colab.research.google.com/github/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/us-stock-financials-lookahead.ipynb). Compare period ends, disclosure dates and revisions. |
+| Do Backtesting.py and Backtrader load the same OHLCV data? | [Check both engines](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md#how-can-i-load-the-same-daily-prices-into-backtestingpy-and-backtrader) on the same finalized daily bars. |
+| How do I compare IBIT with US Bitcoin ETF flows? | [Join market and fund data by trading date](guides/bitcoin-etf-flows.md) and preserve a reported zero. |
 
 ## US stock quotes and financials
 
@@ -28,6 +37,8 @@ When comparing a fund with its market, match trading dates first. If the latest 
 ## 简体中文速查
 
 [中文开发者指南](profile/README.zh-CN.md) · [接入和限额](https://sosovalue.com/zh/developer/docs/guide) · [Python 与 MCP 示例](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/README.zh-CN.md)
+
+从 [Python 和 Postman 教程](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.zh-CN.md)开始，或直接运行[财报披露实验](https://colab.research.google.com/github/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/us-stock-financials-lookahead.ipynb)。比较资金流时，先看[怎样按交易日对齐 IBIT 与市场数据](guides/bitcoin-etf-flows.md#中文指南)。
 
 - **美股行情**　[批量报价](https://sosovalue.com/zh/developer/docs/reference/v3-batch-quotes)按传入代码查找，隔夜价格带上对应时间和交易日期。[复权日线](https://sosovalue.com/zh/developer/docs/reference/v3-candles)选择 `adjust=back&adjust_scope=split` 时保留现金分红缺口。
 - **财务报表**　[首次披露截止日](https://sosovalue.com/zh/developer/docs/reference/v3-financials)可以排除当时尚未披露的季度。要还原修订前的历史数值，还需要原始版本。
