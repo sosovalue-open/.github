@@ -1,6 +1,6 @@
 # Bitcoin ETF flows in Python: IBIT and the US market
 
-[Developer home](https://github.com/sosovalue-open) · [API field guide](../README.md) · [中文指南](#中文指南)
+[SoSoValue Develop](https://sosovalue.com/developer) · [API field guide](../README.md) · [中文指南](#中文指南)
 
 **Which trading day can I report?** Pick the latest date for which both the US spot Bitcoin ETF market and IBIT have a published daily net flow. A missing amount can mean settlement is pending. A reported zero is a valid observation. The market total already includes IBIT.
 

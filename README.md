@@ -1,6 +1,6 @@
 # SoSoValue API field guide
 
-[Developer home](https://github.com/sosovalue-open) · [Python and MCP examples](https://github.com/sosovalue-open/sosovalue-api-examples) · [简体中文速查](#简体中文速查)
+[SoSoValue Develop](https://sosovalue.com/developer) · [Python and MCP examples](https://github.com/sosovalue-open/sosovalue-api-examples) · [简体中文速查](#简体中文速查)
 
 Compare request paths for US stocks, ETF holdings, Bitcoin ETF flows and crypto prices. All examples use GET and the base URL `https://openapi.sosovalue.com/openapi`. Send your API key in the `x-soso-api-key` header. See [authentication and quotas](https://sosovalue.com/developer/docs/guide).
 

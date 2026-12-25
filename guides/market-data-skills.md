@@ -1,6 +1,6 @@
 # Check Bitcoin ETF flows and OHLCV data with SoSoValue Developer Skills
 
-Use two [SoSoValue Developer Skills](https://github.com/sosovalue-open/sosovalue-developer-skills) to review an API parser and inspect a stock price feed. The examples use fictional data. You can run the Python check locally without an account or an API key.
+Use two [SoSoValue Developer Skills](https://github.com/sosovalue-open/sosovalue-developer-skills) to review a [SoSoValue Develop](https://sosovalue.com/developer) API parser and inspect a stock price feed. The examples use fictional data. You can run the Python check locally without an account or an API key.
 
 | Task | Skill | What to expect |
 | --- | --- | --- |

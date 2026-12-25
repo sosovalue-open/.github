@@ -1,6 +1,6 @@
 # SoSoValue for developers
 
-**English** · [简体中文](https://github.com/sosovalue-open/.github/blob/main/profile/README.zh-CN.md) · [API docs](https://sosovalue.com/developer/docs) · [Get an API key](https://sosovalue.com/developer/console/keys?utm_source=github&utm_medium=referral&utm_campaign=developer_github&utm_content=org_keys_en) · [Plan limits](https://sosovalue.com/developer/pricing)
+**English** · [简体中文](https://github.com/sosovalue-open/.github/blob/main/profile/README.zh-CN.md) · [SoSoValue Develop](https://sosovalue.com/developer) · [API docs](https://sosovalue.com/developer/docs) · [Get an API key](https://sosovalue.com/developer/console/keys?utm_source=github&utm_medium=referral&utm_campaign=developer_github&utm_content=org_keys_en) · [Plan limits](https://sosovalue.com/developer/pricing)
 
 Explore US stock prices, ETF holdings, Bitcoin ETF flows and crypto markets with the SoSoValue API.
 

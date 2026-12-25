@@ -1,6 +1,6 @@
 # SoSoValue MCP server
 
-Connect a client that supports Streamable HTTP and OAuth to the hosted SoSoValue server. Use it for market research such as comparing US stock quotes, checking Bitcoin ETF flows or reading crypto news.
+Connect a client that supports Streamable HTTP and OAuth to the server hosted by [SoSoValue Develop](https://sosovalue.com/developer). Use it for market research such as comparing US stock quotes, checking Bitcoin ETF flows or reading crypto news.
 
 | Setting | Value |
 | --- | --- |

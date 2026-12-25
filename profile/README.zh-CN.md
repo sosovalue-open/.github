@@ -1,6 +1,6 @@
 # SoSoValue 开发者指南
 
-[English](https://github.com/sosovalue-open) · **简体中文** · [接口文档](https://sosovalue.com/zh/developer/docs) · [获取 API Key](https://sosovalue.com/zh/developer/console/keys?utm_source=github&utm_medium=referral&utm_campaign=developer_github&utm_content=org_keys_zh) · [套餐与用量](https://sosovalue.com/zh/developer/pricing)
+[English](https://github.com/sosovalue-open) · **简体中文** · [开放平台首页](https://sosovalue.com/developer) · [接口文档](https://sosovalue.com/zh/developer/docs) · [获取 API Key](https://sosovalue.com/zh/developer/console/keys?utm_source=github&utm_medium=referral&utm_campaign=developer_github&utm_content=org_keys_zh) · [套餐与用量](https://sosovalue.com/zh/developer/pricing)
 
 用 SoSoValue API 查询美股行情、ETF 持仓、比特币 ETF 资金流和加密市场数据。
 
