@@ -9,6 +9,7 @@ Connect a client that supports Streamable HTTP and OAuth to the hosted SoSoValue
 | Transport | Streamable HTTP |
 | Sign-in | OAuth through the SoSoValue authorization page |
 | Registry manifest | [server.json](server.json) |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sosovalue-open%2Fsosovalue/versions/latest) | `io.github.sosovalue-open/sosovalue` |
 
 ## Connect and test
 

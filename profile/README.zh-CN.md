@@ -11,6 +11,8 @@
 | [**SoSoValue API 示例库**](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/README.zh-CN.md) | [Python 快速上手](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.zh-CN.md) · [Postman 请求集合](https://github.com/sosovalue-open/.github/blob/main/postman/README.md) · [用 MCP 生成市场简报](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/MCP-REPORT.zh-CN.md) |
 | [**SoSoValue 开发者技能库**](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/README.zh-CN.md) | [离线审查 API 接入](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/skills/sosovalue-api/SKILL.md) · [检查 K 线数据质量](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/skills/market-data-quality/SKILL.md) |
 
+[MCP 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sosovalue-open%2Fsosovalue/versions/latest) · [连接远程服务](https://github.com/sosovalue-open/.github/blob/main/mcp/README.md) · [用英文提示词检查行情质量](https://github.com/sosovalue-open/.github/blob/main/guides/market-data-skills.md)
+
 ## 不用密钥，先跑一次
 
 用 Python 3.11 或更高版本比较两只美股的报价，再查看 IBIT 资金流。示例使用虚构数据，只依赖标准库。

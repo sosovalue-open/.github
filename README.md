@@ -4,6 +4,10 @@
 
 Compare request paths for US stocks, ETF holdings, Bitcoin ETF flows and crypto prices. All examples use GET and the base URL `https://openapi.sosovalue.com/openapi`. Send your API key in the `x-soso-api-key` header. See [authentication and quotas](https://sosovalue.com/developer/docs/guide).
 
+## Connect through MCP
+
+Add the hosted [SoSoValue MCP server](mcp/README.md) to an OAuth-capable client. Its [official registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sosovalue-open%2Fsosovalue/versions/latest) lists the Streamable HTTP endpoint. The [market brief tutorial](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/MCP-REPORT.md) includes a prompt for comparing BTC and ETH and checking ETF flows.
+
 ## Run an example
 
 | Question | Try it |
