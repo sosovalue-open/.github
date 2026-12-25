@@ -2,6 +2,10 @@
 
 Explore US stock quotes, financial statements, SPY holdings and Bitcoin ETF flows with six read-only requests and fictional examples.
 
+[Open the collection in Postman](https://www.postman.com/sosovalue-open-919024/sosovalue-market-data-api/collection/61062737-c531bdb7-ef24-423d-a2bf-4c775a6d5585) · [Read the workspace guide](https://www.postman.com/sosovalue-open-919024/sosovalue-market-data-api/overview)
+
+Expand any request to view a saved response without signing in. To send live requests, fork the collection into a private workspace or import the JSON file below.
+
 ## Import in Postman
 
 Select **Import** in your private workspace, paste [the collection URL](https://raw.githubusercontent.com/sosovalue-open/.github/main/postman/SoSoValue.postman_collection.json), and review the six requests before importing. You can also [download the collection](SoSoValue.postman_collection.json) and import the file. No credentials are included.

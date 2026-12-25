@@ -8,7 +8,7 @@
 
 | 仓库 | 从这里开始 |
 | --- | --- |
-| [**SoSoValue API 示例库**](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/README.zh-CN.md) | [Python 快速上手](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.zh-CN.md) · [Postman 请求集合](https://github.com/sosovalue-open/.github/blob/main/postman/README.md) · [用 MCP 生成市场简报](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/MCP-REPORT.zh-CN.md) |
+| [**SoSoValue API 示例库**](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/README.zh-CN.md) | [Python 快速上手](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.zh-CN.md) · [在 Postman 查看六个示例](https://www.postman.com/sosovalue-open-919024/sosovalue-market-data-api/collection/61062737-c531bdb7-ef24-423d-a2bf-4c775a6d5585) · [用 MCP 生成市场简报](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/MCP-REPORT.zh-CN.md) |
 | [**SoSoValue 开发者技能库**](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/README.zh-CN.md) | [离线审查 API 接入](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/skills/sosovalue-api/SKILL.md) · [检查 K 线数据质量](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/skills/market-data-quality/SKILL.md) |
 
 [MCP 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sosovalue-open%2Fsosovalue/versions/latest) · [连接远程服务](https://github.com/sosovalue-open/.github/blob/main/mcp/README.md) · [用英文提示词检查行情质量](https://github.com/sosovalue-open/.github/blob/main/guides/market-data-skills.md)

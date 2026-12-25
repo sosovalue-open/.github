@@ -17,7 +17,7 @@ Add the hosted [SoSoValue MCP server](mcp/README.md) to an OAuth-capable client.
 | Do Backtesting.py and Backtrader load the same OHLCV data? | [Check both engines](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md#how-can-i-load-the-same-daily-prices-into-backtestingpy-and-backtrader) on the same finalized daily bars. |
 | How do I compare IBIT with US Bitcoin ETF flows? | [Join market and fund data by trading date](guides/bitcoin-etf-flows.md) and preserve a reported zero. |
 
-[Check IBIT settlement and minute bars with Agent Skills](guides/market-data-skills.md) · [Import six saved examples into Postman](postman/README.md)
+[Check IBIT settlement and minute bars with Agent Skills](guides/market-data-skills.md) · [Explore six examples on the Postman API Network](https://www.postman.com/sosovalue-open-919024/sosovalue-market-data-api/overview)
 
 ## US stock quotes and financials
 

@@ -8,7 +8,7 @@ Explore US stock prices, ETF holdings, Bitcoin ETF flows and crypto markets with
 
 | Repository | Start here |
 | --- | --- |
-| [**SoSoValue API Examples**](https://github.com/sosovalue-open/sosovalue-api-examples) | [Python quick start](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md) · [Postman collection](https://github.com/sosovalue-open/.github/blob/main/postman/README.md) |
+| [**SoSoValue API Examples**](https://github.com/sosovalue-open/sosovalue-api-examples) | [Python quick start](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/README.md) · [Try six examples in Postman](https://www.postman.com/sosovalue-open-919024/sosovalue-market-data-api/collection/61062737-c531bdb7-ef24-423d-a2bf-4c775a6d5585) |
 | [**SoSoValue MCP Server**](https://github.com/sosovalue-open/.github/blob/main/mcp/README.md) | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sosovalue-open%2Fsosovalue/versions/latest) · [Generate a market report](https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/MCP-REPORT.md) |
 | [**SoSoValue Developer Skills**](https://github.com/sosovalue-open/sosovalue-developer-skills) | [English setup and examples](https://github.com/sosovalue-open/.github/blob/main/guides/market-data-skills.md) · [Check IBIT settlement](https://github.com/sosovalue-open/.github/blob/main/guides/market-data-skills.md#does-a-missing-ibit-flow-mean-zero) · [Review minute bars](https://github.com/sosovalue-open/.github/blob/main/guides/market-data-skills.md#are-these-minute-bars-ready-for-a-backtest) |
 
