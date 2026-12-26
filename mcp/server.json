@@ -3,8 +3,8 @@
   "name": "io.github.sosovalue-open/sosovalue",
   "title": "SoSoValue",
   "description": "Research US stocks, spot Bitcoin ETF flows, crypto prices and market news with SoSoValue.",
-  "version": "0.1.0",
-  "websiteUrl": "https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/MCP-REPORT.md",
+  "version": "0.1.1",
+  "websiteUrl": "https://sosovalue.com/developer",
   "remotes": [
     {
       "type": "streamable-http",

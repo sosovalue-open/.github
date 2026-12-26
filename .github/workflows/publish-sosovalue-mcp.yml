@@ -18,7 +18,7 @@ concurrency:
 env:
   MCP_PUBLISHER_VERSION: v1.8.42
   PUBLISHER_SHA256: f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694
-  MANIFEST_SHA256: 40c403499314639d3ad1aca8a495e22a4536dfe0143764c7b70d38feb1f214eb
+  MANIFEST_SHA256: f0569247ac45c529d8a70b00ade97a9d247924daa07051a0ada1955d1c5eb214
 
 jobs:
   verify:
@@ -65,7 +65,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - name: Publish this first listing with GitHub OIDC
+      - name: Publish the homepage update with GitHub OIDC
         shell: bash
         run: |
           set -euo pipefail
@@ -79,8 +79,15 @@ jobs:
           echo "$MANIFEST_SHA256  server.json" | sha256sum --check -
           registry='https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sosovalue-open%2Fsosovalue/versions/latest'
           status="$(curl -sS -o lookup.json -w '%{http_code}' "$registry")"
-          if [[ "$status" != 404 ]] || ! jq -e '.status == 404 and .detail == "Server not found"' lookup.json >/dev/null; then
-            echo 'The name is already published or the registry lookup was inconclusive. Stopping.'
+          # Only advance the exact active 0.1.0 entry to the reviewed homepage update.
+          if [[ "$status" != 200 ]] || ! jq -e --slurpfile target server.json '
+            ._meta["io.modelcontextprotocol.registry/official"] as $meta |
+            $meta.status == "active" and $meta.isLatest == true and
+            .server.version == "0.1.0" and
+            .server.websiteUrl == "https://github.com/sosovalue-open/sosovalue-api-examples/blob/main/market-monitor/MCP-REPORT.md" and
+            (.server | .version = "0.1.1" | .websiteUrl = "https://sosovalue.com/developer") == $target[0]
+          ' lookup.json >/dev/null; then
+            echo 'Latest Registry entry differs from the expected 0.1.0 listing. Stopping.'
             exit 1
           fi
           umask 077
